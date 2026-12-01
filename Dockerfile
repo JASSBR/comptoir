@@ -13,7 +13,7 @@ RUN --mount=type=cache,id=npm,target=/root/.npm npm ci --no-audit --no-fund
 COPY web/ ./
 RUN npx ng build --configuration production
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY src/ src/
